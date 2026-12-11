@@ -1,0 +1,16 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Heat request",
+    "nl": "Warmtevraag"
+  },
+  "desc": {
+    "en": "Whether the room thermostat of this zone is asking the boiler for heat",
+    "nl": "Of de kamerthermostaat van deze zone de ketel om warmte vraagt"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/boiler_active.svg",
+  "insights": true
+}

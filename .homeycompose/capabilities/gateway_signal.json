@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Gateway Wi-Fi signal",
+    "nl": "Wifi-signaal gateway"
+  },
+  "units": {
+    "en": "%"
+  },
+  "decimals": 0,
+  "min": 0,
+  "max": 100,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true
+}

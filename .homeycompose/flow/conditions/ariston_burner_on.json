@@ -1,0 +1,13 @@
+{
+  "title": {
+    "en": "Burner !{{is|is not}} on",
+    "nl": "Brander !{{is|is niet}} aan"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ]
+}

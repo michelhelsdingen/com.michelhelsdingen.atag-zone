@@ -19,8 +19,13 @@ one app supports all four brands.
 - System mode of the whole installation (summer, winter, heating only,
   cooling, off). Only the modes your installation offers are shown, so
   cooling appears on a heat pump that supports it.
-- Flow cards: water pressure below X and system mode is X (conditions),
-  burner started/stopped (trigger), set the system mode (action).
+- Boiler details, added only when your installation reports them: flow
+  temperature and flow setpoint, return temperature, hot water
+  temperature, heat request of the zone and the Wi-Fi signal of the
+  gateway. A heat pump without these values gets no empty tiles.
+- Flow cards: water pressure below X, system mode is X, burner is on and
+  flow temperature above X (conditions), burner started/stopped and flow
+  temperature changed (triggers), set the system mode (action).
 - Automatic re-authentication when the session expires, and the device is
   marked unavailable (and recovers automatically) when the cloud can't be
   reached.
@@ -71,8 +76,13 @@ merken.
 - Systeemstand van de hele installatie (zomer, winter, alleen verwarmen,
   koelen, uit). Je ziet alleen de standen die je installatie aanbiedt, dus
   koelen verschijnt bij een warmtepomp die dat kan.
-- Flow-kaarten: waterdruk lager dan X en systeemstand is X (condities),
-  brander gestart/gestopt (trigger), zet de systeemstand (actie).
+- Ketelgegevens, alleen als je installatie ze doorgeeft: aanvoertemperatuur
+  en aanvoer-setpoint, retourtemperatuur, warmwatertemperatuur, warmtevraag
+  van de zone en het wifi-signaal van de gateway. Een warmtepomp zonder deze
+  waarden krijgt geen lege tegels.
+- Flow-kaarten: waterdruk lager dan X, systeemstand is X, brander is aan en
+  aanvoertemperatuur hoger dan X (condities), brander gestart/gestopt en
+  aanvoertemperatuur veranderd (triggers), zet de systeemstand (actie).
 - Herauthenticatie als de sessie verloopt, en het apparaat wordt
   unavailable (en herstelt vanzelf) als de cloud niet bereikbaar is.
 

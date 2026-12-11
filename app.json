@@ -125,9 +125,78 @@
           }
         ],
         "id": "ariston_boiler_status_changed"
+      },
+      {
+        "title": {
+          "en": "Flow temperature changed",
+          "nl": "Aanvoertemperatuur veranderd"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "flow_temp",
+            "type": "number",
+            "title": {
+              "en": "Flow temperature",
+              "nl": "Aanvoertemperatuur"
+            },
+            "example": 55
+          }
+        ],
+        "id": "ariston_flow_temp_changed"
       }
     ],
     "conditions": [
+      {
+        "title": {
+          "en": "Burner !{{is|is not}} on",
+          "nl": "Brander !{{is|is niet}} aan"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "id": "ariston_burner_on"
+      },
+      {
+        "title": {
+          "en": "Flow temperature !{{is|is not}} above",
+          "nl": "Aanvoertemperatuur !{{is|is niet}} hoger dan"
+        },
+        "titleFormatted": {
+          "en": "Flow temperature !{{is|is not}} above [[temperature]] °C",
+          "nl": "Aanvoertemperatuur !{{is|is niet}} hoger dan [[temperature]] °C"
+        },
+        "hint": {
+          "en": "Only works on boilers that report a flow temperature. On a heat pump this card is always false.",
+          "nl": "Werkt alleen bij ketels die een aanvoertemperatuur doorgeven. Bij een warmtepomp is deze kaart altijd onwaar."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "label": "°C"
+          }
+        ],
+        "id": "ariston_flow_above"
+      },
       {
         "title": {
           "en": "System mode !{{is|is not}}",
@@ -482,6 +551,23 @@
       "icon": "/assets/boiler_active.svg",
       "insights": true
     },
+    "gateway_signal": {
+      "type": "number",
+      "title": {
+        "en": "Gateway Wi-Fi signal",
+        "nl": "Wifi-signaal gateway"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
     "plant_mode": {
       "type": "enum",
       "title": {
@@ -546,6 +632,22 @@
       "getable": true,
       "setable": true,
       "uiComponent": "picker"
+    },
+    "zone_heat_request": {
+      "type": "boolean",
+      "title": {
+        "en": "Heat request",
+        "nl": "Warmtevraag"
+      },
+      "desc": {
+        "en": "Whether the room thermostat of this zone is asking the boiler for heat",
+        "nl": "Of de kamerthermostaat van deze zone de ketel om warmte vraagt"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/boiler_active.svg",
+      "insights": true
     }
   }
 }

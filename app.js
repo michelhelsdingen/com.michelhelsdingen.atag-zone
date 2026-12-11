@@ -4,6 +4,7 @@
 
 const Homey = require('homey');
 const { boilerStateMatches } = require('./lib/boiler');
+const { flowAbove } = require('./lib/boilerValues');
 
 class AristonApp extends Homey.App {
   async onInit() {
@@ -28,6 +29,20 @@ class AristonApp extends Homey.App {
     }
   }
 
+  // Wordt aangeroepen door device.js als ChFlowTemp van waarde wisselt.
+  async fireFlowTempChanged(device, flowTemp) {
+    if (!this._flowTempTrigger) return;
+    try {
+      // App-level kaart met device-arg: de run listener kiest het juiste apparaat.
+      await this._flowTempTrigger.trigger(
+        { flow_temp: Number(flowTemp) },
+        { gw: device.getData().id },
+      );
+    } catch (err) {
+      this.log(`Flow temp trigger error: ${err.message}`);
+    }
+  }
+
   // -- Flow card registratie --
 
   async _registerFlowCards() {
@@ -44,6 +59,18 @@ class AristonApp extends Homey.App {
 
     const plantModeIs = this.homey.flow.getConditionCard('ariston_plant_mode_is');
     plantModeIs.registerRunListener(({ device, mode }) => device.getCapabilityValue('plant_mode') === mode);
+
+    this._flowTempTrigger = this.homey.flow.getTriggerCard('ariston_flow_temp_changed');
+    this._flowTempTrigger.registerRunListener((args, state) => args.device.getData().id === state.gw);
+
+    const burnerOn = this.homey.flow.getConditionCard('ariston_burner_on');
+    burnerOn.registerRunListener(({ device }) => device.getCapabilityValue('boiler_active') === true);
+
+    const flowAboveCard = this.homey.flow.getConditionCard('ariston_flow_above');
+    flowAboveCard.registerRunListener(({ device, temperature }) => (
+      device.hasCapability('measure_temperature.flow')
+        && flowAbove(device.getCapabilityValue('measure_temperature.flow'), temperature)
+    ));
   }
 
   async _checkPressureBelow(args) {

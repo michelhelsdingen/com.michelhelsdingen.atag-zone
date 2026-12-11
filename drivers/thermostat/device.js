@@ -12,6 +12,7 @@ const Homey = require('homey');
 const { resolveZoneNum } = require('../../lib/zones');
 const { boilerActiveFromData, featuresNeedRefresh } = require('../../lib/boiler');
 const { offeredPlantModes, plantModeCode, plantModeFromData } = require('../../lib/plantMode');
+const { EXTRA_TITLES, extraValuesFromData, extraValuesFromMenu } = require('../../lib/boilerValues');
 const {
   DEFAULT_BRAND_ID,
   AristonClient,
@@ -28,6 +29,9 @@ const UNAVAILABLE_AFTER_FAILURES = 2;
 const DEFAULT_DEROGA_HOURS = 3;
 const ZONE_MODE_TIME_PROGRAM = 3;
 const UTC_OFFSET_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+// Retourtemperatuur en wifi-signaal komen uit een aparte menuItems-call: niet bij
+// elke poll, met de standaard van 3 minuten is dat eens per kwartier.
+const MENU_EVERY_N_POLLS = 5;
 
 // ZoneMode (Ariston) <-> thermostat_mode (Homey capabilitiesOptions.values)
 const ZONE_MODE_TO_CAPABILITY = { 0: 'off', 2: 'heat', 3: 'auto' };
@@ -43,6 +47,7 @@ class AristonThermostatDevice extends Homey.Device {
     this._derogaActive = null;
     this._featuresAt = 0;
     this._plantModesShown = null;
+    this._pollCount = 0;
 
     const store = this.getStore();
     const username = store.username || '';
@@ -195,6 +200,18 @@ class AristonThermostatDevice extends Homey.Device {
 
     this._lastData = data;
     await this._applyData(data);
+
+    // Diagnostiek mag een poll nooit laten mislukken.
+    if (this._pollCount % MENU_EVERY_N_POLLS === 0) {
+      try {
+        const menu = await this._client.getMenuItems(this._gw);
+        await this._applyExtras(extraValuesFromMenu(menu));
+      } catch (err) {
+        this.log(`menuItems niet opgehaald: ${err.message}`);
+      }
+    }
+    this._pollCount += 1;
+
     await this.setAvailable();
   }
 
@@ -255,6 +272,36 @@ class AristonThermostatDevice extends Homey.Device {
 
     // Een probleem met de systeemstand mag de thermostaat niet onbereikbaar maken.
     await this._applyPlantMode(data).catch((err) => this.log(`Systeemstand niet bijgewerkt: ${err.message}`));
+
+    // Aanvoer, aanvoer-setpoint, warm water en warmtevraag, alleen als het toestel ze heeft.
+    const extras = extraValuesFromData(data, zone);
+    const flowBefore = this.hasCapability('measure_temperature.flow')
+      ? this.getCapabilityValue('measure_temperature.flow') : null;
+    await this._applyExtras(extras);
+    const flowNow = extras['measure_temperature.flow'];
+    if (flowNow !== undefined && flowBefore !== null && flowBefore !== undefined && flowBefore !== flowNow
+      && this.homey.app && typeof this.homey.app.fireFlowTempChanged === 'function') {
+      await this.homey.app.fireFlowTempChanged(this, flowNow);
+    }
+  }
+
+  // Zet de extra waarden. Een capability die er nog niet is komt er pas bij als
+  // het toestel er een waarde voor geeft. Fouten hier laten de rest doorwerken.
+  async _applyExtras(values) {
+    for (const [capability, value] of Object.entries(values)) {
+      try {
+        if (!this.hasCapability(capability)) {
+          await this.addCapability(capability);
+          if (EXTRA_TITLES[capability]) {
+            await this.setCapabilityOptions(capability, { title: EXTRA_TITLES[capability] });
+          }
+          this.log(`Capability toegevoegd: ${capability}`);
+        }
+        await this.setCapabilityValue(capability, value);
+      } catch (err) {
+        this.log(`${capability} niet bijgewerkt: ${err.message}`);
+      }
+    }
   }
 
   async _applyPlantMode(data) {

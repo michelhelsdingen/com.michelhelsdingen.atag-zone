@@ -1,0 +1,29 @@
+{
+  "title": {
+    "en": "Flow temperature !{{is|is not}} above",
+    "nl": "Aanvoertemperatuur !{{is|is niet}} hoger dan"
+  },
+  "titleFormatted": {
+    "en": "Flow temperature !{{is|is not}} above [[temperature]] °C",
+    "nl": "Aanvoertemperatuur !{{is|is niet}} hoger dan [[temperature]] °C"
+  },
+  "hint": {
+    "en": "Only works on boilers that report a flow temperature. On a heat pump this card is always false.",
+    "nl": "Werkt alleen bij ketels die een aanvoertemperatuur doorgeven. Bij een warmtepomp is deze kaart altijd onwaar."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=thermostat"
+    },
+    {
+      "name": "temperature",
+      "type": "number",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "label": "°C"
+    }
+  ]
+}
