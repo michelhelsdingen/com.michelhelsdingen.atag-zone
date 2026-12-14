@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { buildZoneDevices, resolveZoneNum } = require('../lib/zones');
+const { buildZoneDevices, isPlantDevice, resolveZoneNum } = require('../lib/zones');
 
 const plant = { gw: 'gateway-1', name: 'Woonhuis' };
 const store = { username: 'test@example.com', password: 'test', brand_id: 'atag' };
@@ -73,4 +73,18 @@ test('een verborgen eerste zone laat het eerste apparaat zijn nummer meenemen', 
   assert.deepEqual(devices[0].data, { id: 'gateway-1', zone: 2 });
   assert.deepEqual(devices[1].data, { id: 'gateway-1', zone: 3 });
   assert.deepEqual(devices.map((d) => resolveZoneNum(d.data, features)), [2, 3]);
+});
+
+test('warm water en verbruik horen op precies een apparaat per installatie', () => {
+  const features = { zones: [{ num: 1 }, { num: 2 }] };
+  assert.equal(isPlantDevice({ id: 'gateway-1' }, features), true);
+  assert.equal(isPlantDevice({ id: 'gateway-1', zone: 2 }, features), false);
+  // Apparaat van voor 1.4.0, of features die niet op te halen waren.
+  assert.equal(isPlantDevice({ id: 'gateway-1' }, null), true);
+});
+
+test('staat er een verborgen zone vooraan, dan is de eerste zichtbare zone het installatie-apparaat', () => {
+  const features = { zones: [{ num: 1, isHidden: true }, { num: 2 }, { num: 3 }] };
+  const devices = buildZoneDevices(plant, features, store);
+  assert.deepEqual(devices.map((d) => isPlantDevice(d.data, features)), [true, false]);
 });

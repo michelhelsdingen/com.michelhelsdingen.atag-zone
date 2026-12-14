@@ -1,0 +1,29 @@
+{
+  "title": {
+    "en": "Hot water temperature !{{is|is not}} lower than",
+    "nl": "Temperatuur warm water !{{is|is niet}} lager dan"
+  },
+  "titleFormatted": {
+    "en": "Hot water temperature !{{is|is not}} lower than [[temperature]] °C",
+    "nl": "Temperatuur warm water !{{is|is niet}} lager dan [[temperature]] °C"
+  },
+  "hint": {
+    "en": "The temperature measured in the hot water tank. Not lower when the installation does not report it.",
+    "nl": "De temperatuur die in het warmwatervat gemeten wordt. Niet lager als de installatie hem niet doorgeeft."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=thermostat"
+    },
+    {
+      "name": "temperature",
+      "type": "number",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "label": "°C"
+    }
+  ]
+}

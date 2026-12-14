@@ -125,9 +125,163 @@
           }
         ],
         "id": "ariston_boiler_status_changed"
+      },
+      {
+        "title": {
+          "en": "The hot water temperature changed",
+          "nl": "De temperatuur van het warme water is veranderd"
+        },
+        "hint": {
+          "en": "The temperature measured in the hot water tank. Only for installations that report it.",
+          "nl": "De temperatuur die in het warmwatervat gemeten wordt. Alleen bij installaties die hem doorgeven."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Hot water temperature",
+              "nl": "Temperatuur warm water"
+            },
+            "example": 48
+          }
+        ],
+        "id": "ariston_dhw_temperature_changed"
+      },
+      {
+        "title": {
+          "en": "The heat pump state changed",
+          "nl": "De stand van de warmtepomp is veranderd"
+        },
+        "hint": {
+          "en": "What the heat pump is doing, as reported by the installation. Checked every 15 minutes, so short states can be missed.",
+          "nl": "Wat de warmtepomp doet, zoals de installatie het meldt. Wordt elk kwartier opgevraagd, dus een korte stand kan gemist worden."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "state",
+            "type": "string",
+            "title": {
+              "en": "Heat pump state",
+              "nl": "Stand warmtepomp"
+            },
+            "example": "OFF"
+          }
+        ],
+        "id": "ariston_heat_pump_state_changed"
       }
     ],
     "conditions": [
+      {
+        "title": {
+          "en": "Hot water mode !{{is|is not}}",
+          "nl": "Warmwatermodus !{{is|is niet}}"
+        },
+        "titleFormatted": {
+          "en": "Hot water mode !{{is|is not}} [[mode]]",
+          "nl": "Warmwatermodus !{{is|is niet}} [[mode]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "disabled",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "time_based",
+                "label": {
+                  "en": "Time program",
+                  "nl": "Tijdprogramma"
+                }
+              },
+              {
+                "id": "always_active",
+                "label": {
+                  "en": "Always on",
+                  "nl": "Altijd aan"
+                }
+              },
+              {
+                "id": "hc_hp",
+                "label": {
+                  "en": "Off-peak hours (HC/HP)",
+                  "nl": "Daluren (HC/HP)"
+                }
+              },
+              {
+                "id": "hc_hp_40",
+                "label": {
+                  "en": "Off-peak hours, 40 °C otherwise (HC/HP 40)",
+                  "nl": "Daluren, anders 40 °C (HC/HP 40)"
+                }
+              },
+              {
+                "id": "green",
+                "label": {
+                  "en": "Green (heat pump only)",
+                  "nl": "Green (alleen warmtepomp)"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "ariston_dhw_mode_is"
+      },
+      {
+        "title": {
+          "en": "Hot water temperature !{{is|is not}} lower than",
+          "nl": "Temperatuur warm water !{{is|is niet}} lager dan"
+        },
+        "titleFormatted": {
+          "en": "Hot water temperature !{{is|is not}} lower than [[temperature]] °C",
+          "nl": "Temperatuur warm water !{{is|is niet}} lager dan [[temperature]] °C"
+        },
+        "hint": {
+          "en": "The temperature measured in the hot water tank. Not lower when the installation does not report it.",
+          "nl": "De temperatuur die in het warmwatervat gemeten wordt. Niet lager als de installatie hem niet doorgeeft."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "label": "°C"
+          }
+        ],
+        "id": "ariston_dhw_temperature_below"
+      },
       {
         "title": {
           "en": "System mode !{{is|is not}}",
@@ -230,6 +384,156 @@
       }
     ],
     "actions": [
+      {
+        "title": {
+          "en": "Set the hot water mode",
+          "nl": "Zet de warmwatermodus"
+        },
+        "titleFormatted": {
+          "en": "Set the hot water mode to [[mode]]",
+          "nl": "Zet de warmwatermodus op [[mode]]"
+        },
+        "hint": {
+          "en": "Requires 'Allow writing' in the app settings. A mode your installation does not have gives an error.",
+          "nl": "Hiervoor moet 'Schrijven toestaan' aan staan in de app-instellingen. Een modus die je installatie niet heeft geeft een fout."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "mode",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "disabled",
+                "label": {
+                  "en": "Off",
+                  "nl": "Uit"
+                }
+              },
+              {
+                "id": "time_based",
+                "label": {
+                  "en": "Time program",
+                  "nl": "Tijdprogramma"
+                }
+              },
+              {
+                "id": "always_active",
+                "label": {
+                  "en": "Always on",
+                  "nl": "Altijd aan"
+                }
+              },
+              {
+                "id": "hc_hp",
+                "label": {
+                  "en": "Off-peak hours (HC/HP)",
+                  "nl": "Daluren (HC/HP)"
+                }
+              },
+              {
+                "id": "hc_hp_40",
+                "label": {
+                  "en": "Off-peak hours, 40 °C otherwise (HC/HP 40)",
+                  "nl": "Daluren, anders 40 °C (HC/HP 40)"
+                }
+              },
+              {
+                "id": "green",
+                "label": {
+                  "en": "Green (heat pump only)",
+                  "nl": "Green (alleen warmtepomp)"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "ariston_set_dhw_mode"
+      },
+      {
+        "title": {
+          "en": "Set a hot water time program temperature",
+          "nl": "Zet een temperatuur van het warmwaterprogramma"
+        },
+        "titleFormatted": {
+          "en": "Set the hot water [[program]] temperature to [[temperature]] °C",
+          "nl": "Zet de [[program]]-temperatuur van het warme water op [[temperature]] °C"
+        },
+        "hint": {
+          "en": "The two temperatures of the hot water time program. Requires 'Allow writing' in the app settings. A temperature outside the range of your installation gives an error.",
+          "nl": "De twee temperaturen van het tijdprogramma voor warm water. Hiervoor moet 'Schrijven toestaan' aan staan in de app-instellingen. Een temperatuur buiten de grenzen van je installatie geeft een fout."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "program",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "comfort",
+                "label": {
+                  "en": "comfort",
+                  "nl": "comfort"
+                }
+              },
+              {
+                "id": "economy",
+                "label": {
+                  "en": "economy",
+                  "nl": "eco"
+                }
+              }
+            ]
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "min": 30,
+            "max": 80,
+            "step": 1,
+            "label": "°C"
+          }
+        ],
+        "id": "ariston_set_dhw_program_temperature"
+      },
+      {
+        "title": {
+          "en": "Set the hot water temperature",
+          "nl": "Zet de temperatuur van het warme water"
+        },
+        "titleFormatted": {
+          "en": "Set the hot water temperature to [[temperature]] °C",
+          "nl": "Zet het warme water op [[temperature]] °C"
+        },
+        "hint": {
+          "en": "Requires 'Allow writing' in the app settings. A temperature outside the range of your installation gives an error.",
+          "nl": "Hiervoor moet 'Schrijven toestaan' aan staan in de app-instellingen. Een temperatuur buiten de grenzen van je installatie geeft een fout."
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "min": 30,
+            "max": 80,
+            "step": 1,
+            "label": "°C"
+          }
+        ],
+        "id": "ariston_set_dhw_temperature"
+      },
       {
         "title": {
           "en": "Set the system mode",
@@ -481,6 +785,78 @@
       "uiComponent": "sensor",
       "icon": "/assets/boiler_active.svg",
       "insights": true
+    },
+    "dhw_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Hot water mode",
+        "nl": "Warmwatermodus"
+      },
+      "desc": {
+        "en": "When the installation heats the hot water",
+        "nl": "Wanneer de installatie het warme water verwarmt"
+      },
+      "values": [
+        {
+          "id": "disabled",
+          "title": {
+            "en": "Off",
+            "nl": "Uit"
+          }
+        },
+        {
+          "id": "time_based",
+          "title": {
+            "en": "Time program",
+            "nl": "Tijdprogramma"
+          }
+        },
+        {
+          "id": "always_active",
+          "title": {
+            "en": "Always on",
+            "nl": "Altijd aan"
+          }
+        },
+        {
+          "id": "hc_hp",
+          "title": {
+            "en": "Off-peak hours (HC/HP)",
+            "nl": "Daluren (HC/HP)"
+          }
+        },
+        {
+          "id": "hc_hp_40",
+          "title": {
+            "en": "Off-peak hours, 40 °C otherwise (HC/HP 40)",
+            "nl": "Daluren, anders 40 °C (HC/HP 40)"
+          }
+        },
+        {
+          "id": "green",
+          "title": {
+            "en": "Green (heat pump only)",
+            "nl": "Green (alleen warmtepomp)"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker"
+    },
+    "heat_pump_state": {
+      "type": "string",
+      "title": {
+        "en": "Heat pump state",
+        "nl": "Stand warmtepomp"
+      },
+      "desc": {
+        "en": "What the heat pump is doing right now, as reported by the installation",
+        "nl": "Wat de warmtepomp op dit moment doet, zoals de installatie het meldt"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
     },
     "plant_mode": {
       "type": "enum",

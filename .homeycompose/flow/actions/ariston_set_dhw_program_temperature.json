@@ -1,0 +1,49 @@
+{
+  "title": {
+    "en": "Set a hot water time program temperature",
+    "nl": "Zet een temperatuur van het warmwaterprogramma"
+  },
+  "titleFormatted": {
+    "en": "Set the hot water [[program]] temperature to [[temperature]] °C",
+    "nl": "Zet de [[program]]-temperatuur van het warme water op [[temperature]] °C"
+  },
+  "hint": {
+    "en": "The two temperatures of the hot water time program. Requires 'Allow writing' in the app settings. A temperature outside the range of your installation gives an error.",
+    "nl": "De twee temperaturen van het tijdprogramma voor warm water. Hiervoor moet 'Schrijven toestaan' aan staan in de app-instellingen. Een temperatuur buiten de grenzen van je installatie geeft een fout."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=thermostat"
+    },
+    {
+      "name": "program",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "comfort",
+          "label": {
+            "en": "comfort",
+            "nl": "comfort"
+          }
+        },
+        {
+          "id": "economy",
+          "label": {
+            "en": "economy",
+            "nl": "eco"
+          }
+        }
+      ]
+    },
+    {
+      "name": "temperature",
+      "type": "number",
+      "min": 30,
+      "max": 80,
+      "step": 1,
+      "label": "°C"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "The heat pump state changed",
+    "nl": "De stand van de warmtepomp is veranderd"
+  },
+  "hint": {
+    "en": "What the heat pump is doing, as reported by the installation. Checked every 15 minutes, so short states can be missed.",
+    "nl": "Wat de warmtepomp doet, zoals de installatie het meldt. Wordt elk kwartier opgevraagd, dus een korte stand kan gemist worden."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "state",
+      "type": "string",
+      "title": { "en": "Heat pump state", "nl": "Stand warmtepomp" },
+      "example": "OFF"
+    }
+  ]
+}

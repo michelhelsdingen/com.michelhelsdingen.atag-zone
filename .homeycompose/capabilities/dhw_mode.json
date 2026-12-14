@@ -1,0 +1,58 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Hot water mode",
+    "nl": "Warmwatermodus"
+  },
+  "desc": {
+    "en": "When the installation heats the hot water",
+    "nl": "Wanneer de installatie het warme water verwarmt"
+  },
+  "values": [
+    {
+      "id": "disabled",
+      "title": {
+        "en": "Off",
+        "nl": "Uit"
+      }
+    },
+    {
+      "id": "time_based",
+      "title": {
+        "en": "Time program",
+        "nl": "Tijdprogramma"
+      }
+    },
+    {
+      "id": "always_active",
+      "title": {
+        "en": "Always on",
+        "nl": "Altijd aan"
+      }
+    },
+    {
+      "id": "hc_hp",
+      "title": {
+        "en": "Off-peak hours (HC/HP)",
+        "nl": "Daluren (HC/HP)"
+      }
+    },
+    {
+      "id": "hc_hp_40",
+      "title": {
+        "en": "Off-peak hours, 40 °C otherwise (HC/HP 40)",
+        "nl": "Daluren, anders 40 °C (HC/HP 40)"
+      }
+    },
+    {
+      "id": "green",
+      "title": {
+        "en": "Green (heat pump only)",
+        "nl": "Green (alleen warmtepomp)"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker"
+}

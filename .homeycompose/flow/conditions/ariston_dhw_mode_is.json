@@ -1,0 +1,65 @@
+{
+  "title": {
+    "en": "Hot water mode !{{is|is not}}",
+    "nl": "Warmwatermodus !{{is|is niet}}"
+  },
+  "titleFormatted": {
+    "en": "Hot water mode !{{is|is not}} [[mode]]",
+    "nl": "Warmwatermodus !{{is|is niet}} [[mode]]"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=thermostat"
+    },
+    {
+      "name": "mode",
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "disabled",
+          "label": {
+            "en": "Off",
+            "nl": "Uit"
+          }
+        },
+        {
+          "id": "time_based",
+          "label": {
+            "en": "Time program",
+            "nl": "Tijdprogramma"
+          }
+        },
+        {
+          "id": "always_active",
+          "label": {
+            "en": "Always on",
+            "nl": "Altijd aan"
+          }
+        },
+        {
+          "id": "hc_hp",
+          "label": {
+            "en": "Off-peak hours (HC/HP)",
+            "nl": "Daluren (HC/HP)"
+          }
+        },
+        {
+          "id": "hc_hp_40",
+          "label": {
+            "en": "Off-peak hours, 40 °C otherwise (HC/HP 40)",
+            "nl": "Daluren, anders 40 °C (HC/HP 40)"
+          }
+        },
+        {
+          "id": "green",
+          "label": {
+            "en": "Green (heat pump only)",
+            "nl": "Green (alleen warmtepomp)"
+          }
+        }
+      ]
+    }
+  ]
+}

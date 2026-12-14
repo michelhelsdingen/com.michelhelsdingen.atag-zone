@@ -272,6 +272,85 @@ Geschreven op 07-12-2026, met `ZoneMode` op 3 (Time program):
 - Stand 3 stond 38 seconden aan, dus echt koelen is niet gemeten. Een
   doeltemperatuur schrijven in stand 3 ook niet.
 
+## Warm water en verbruik bij een warmtepomp (uitgelezen 13-12-2026)
+
+Zelfde toestel als hierboven (ATAG One Zone met lucht/water-warmtepomp en een
+voorraadvat).
+
+Warm water, in de gewone `dataItems`-aanvraag die de app al doet:
+
+| item | waarde | grenzen |
+|---|---|---|
+| `DhwStorageTemperature` | 50 °C, hele graden, alleen lezen | min -3277, max 3276 |
+| `DhwTemp` | 50 °C | 35 tot 65, stap 1 |
+| `DhwMode` | 2 Always active | 0 Disabled, 1 Time Based, 2 Always active |
+| `DhwTimeProgComfortTemp` | 50 °C | 35 tot 65 |
+| `DhwTimeProgEconomyTemp` | 35 °C | 35 tot 50 |
+
+- De drie `Antilegionella*`-items geven geen fout maar komen ook niet terug.
+- Een toestel zonder vatvoeler geeft bij `DhwStorageTemperature` zijn eigen
+  maximum terug (afspraak uit de referentie-library, hier niet zelf gezien).
+
+Menu-items, elke groep in een eigen aanvraag (`GET menuItems/{gw}?menuItems=...`):
+
+| id | naam in de referentie-library | antwoord |
+|---|---|---|
+| 119 | SIGNAL_STRENGTH | 50 % |
+| 124 | CH_RETURN_TEMP | komt niet terug |
+| 127 | DHW_FLOW_RATE | komt niet terug |
+| 337 | CH_BACKUP_RESISTANCE_1 | 0, opties OFF en ON |
+| 340 | HP_MODE | 1, met twintig opties (0 is OFF); de cloud levert de tekst per code mee in `options` |
+| 341 | HP_OUTSIDE_AIR_TEMP | 9 °C |
+| 348 | HP_WATER_FLOW_TEMP | 27 °C |
+| 349 | CH_FLOW_TEMP_SYSTEM | 32 °C |
+
+- Een id dat het toestel niet kent valt stil uit het antwoord weg (124 naast
+  119); de rest van de groep komt gewoon terug.
+- `ChFlowSetpointTemp` (dataItems) gaf 30 °C. De app gebruikt 349 als
+  aanvoertemperatuur en 340 als stand van de warmtepomp.
+
+Verbruik: `GET remote/reports/{gw}/consSequencesApi8?usages=Ch,Dhw,Cooling`
+geeft een lijst van `{ k, p, v }`. `k` is 1 verwarmen, 2 warm water, 3 koelen;
+24 en 25 zijn op dit toestel exacte kopieen van 1 en 2. De perioden, zoals
+gemeten (de referentie-library noemt ze zelf een gok):
+
+| `p` | waarden | inhoud |
+|---|---|---|
+| 1 | 24 | vakken van twee uur op even uren in de lokale tijd van het toestel; het laatste is het laatst afgeronde vak (om 20:07 gelezen: 18-20 uur) |
+| 2 | 7 | hele dagen, de laatste is gisteren |
+| 3 | 42 op 13 december | hele dagen vanaf de 1e van de vorige maand, de laatste is gisteren |
+| 4 | 23 | hele maanden vanaf januari van vorig jaar tot en met vorige maand |
+
+- Er staan geen tijdstempels in het antwoord. De uitlijning van `p` 1 is
+  vastgesteld door de vakken naast een eigen meting van de warmtepomp op de
+  slimme meter te leggen: correlatie 0,93 bij "laatste vak eindigt om 20:00",
+  0,59 en 0,72 een uur eerder of later.
+- De twaalf vakken van gisteren tellen op tot de dagwaarde van gisteren, op
+  0,003 kWh na (afronding). `lib/energy.js` gebruikt precies dat als toets
+  voordat er een dag wordt bijgeteld.
+- Het is stroom, geen warmte: over 42 dagen 606 kWh volgens de cloud tegen
+  660 kWh uit de eigen meting op de slimme meter, per dag vrijwel gelijk op
+  (correlatie 0,997).
+- `GET remote/reports/{gw}/energyAccount` gaf `{ "LastMonth": [] }`.
+
+Geschreven op 14-12-2026, met `DhwMode` op 2 (Always active):
+
+- `DhwTemp` 50 -> 51 -> 50 wordt geaccepteerd en blijft staan, ook na een
+  herpoll en na een herstart van de app. De vattemperatuur was 45 °C en de
+  warmtepomp sloeg er niet op aan: tussen gewenst en gemeten zit dus een
+  marge van meer dan een paar graden.
+- `DhwTimeProgComfortTemp` 50 -> 51 -> 50 wordt geaccepteerd, en `DhwTemp`
+  ging bij de herpoll mee naar 51 en weer naar 50. In Always active zijn
+  het dus twee namen voor dezelfde instelling.
+- `DhwTimeProgEconomyTemp` 35 -> 36 -> 35 wordt geaccepteerd; `DhwTemp`
+  bleef 50.
+- `DhwMode` 2 -> 1 -> 2 wordt geaccepteerd en blijft staan na een herpoll.
+  In stand 1 (Time Based), om 12:04 op een maandag, bleef `DhwTemp` 50.
+  De stand stond anderhalve minuut aan, dus of het toestel in de eco-uren
+  de eco-temperatuur volgt is niet gezien.
+- Niet getest: of `DhwTemp` in de eco-uren van Time Based verandert, en of
+  een vak van het verbruik na zijn eerste verschijnen nog wordt bijgesteld.
+
 ## Rate limits
 
 Niet expliciet tegen een limiet aangelopen bij de handvol requests in deze

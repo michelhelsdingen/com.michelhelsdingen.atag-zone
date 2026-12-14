@@ -1,0 +1,14 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Heat pump state",
+    "nl": "Stand warmtepomp"
+  },
+  "desc": {
+    "en": "What the heat pump is doing right now, as reported by the installation",
+    "nl": "Wat de warmtepomp op dit moment doet, zoals de installatie het meldt"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor"
+}

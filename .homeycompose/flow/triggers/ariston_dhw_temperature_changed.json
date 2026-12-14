@@ -1,0 +1,25 @@
+{
+  "title": {
+    "en": "The hot water temperature changed",
+    "nl": "De temperatuur van het warme water is veranderd"
+  },
+  "hint": {
+    "en": "The temperature measured in the hot water tank. Only for installations that report it.",
+    "nl": "De temperatuur die in het warmwatervat gemeten wordt. Alleen bij installaties die hem doorgeven."
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=thermostat"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "temperature",
+      "type": "number",
+      "title": { "en": "Hot water temperature", "nl": "Temperatuur warm water" },
+      "example": 48
+    }
+  ]
+}
